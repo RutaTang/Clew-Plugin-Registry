@@ -1,0 +1,5 @@
+repo = "https://github.com/RutaTang/Clew-Plugin-Supabase"
+version = "0.1.0"
+download = "https://github.com/RutaTang/Clew-Plugin-Supabase/releases/download/v0.1.0/supabase.wasm"
+sha256 = "06815b9134e407a8dd2694d139f39d9db68ec86afff6befb0140c3ec2a934f94"
+maintainers = ["RutaTang"]

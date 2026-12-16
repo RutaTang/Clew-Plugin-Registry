@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "version": "0.1.0",
+      "description": "See who can reach each Supabase table, which code uses it, and how the project runs.",
+      "translations": {
+        "fr": {
+          "description": "Voir qui peut accéder à chaque table Supabase, quel code l'utilise et comment le projet tourne."
+        },
+        "ja": {
+          "description": "Supabase の各テーブルに誰がアクセスできるか、どのコードが使っているか、プロジェクトの稼働状況を確認できます。"
+        },
+        "ko": {
+          "description": "각 Supabase 테이블에 누가 접근할 수 있고 어떤 코드가 사용하는지, 프로젝트가 어떻게 돌아가는지 확인합니다."
+        },
+        "zh": {
+          "description": "查看谁能访问每个 Supabase 表、哪些代码在使用它，以及项目的运行情况。"
+        }
+      },
+      "permissions": [
+        "read",
+        "network"
+      ],
+      "connects": [
+        "api.supabase.com",
+        "*"
+      ],
+      "api": "0.4",
+      "commands": [
+        {
+          "id": "overview",
+          "title": "Supabase",
+          "translations": {}
+        },
+        {
+          "id": "live",
+          "title": "Supabase Live",
+          "translations": {
+            "fr": "Supabase en direct",
+            "ja": "Supabase ライブ",
+            "ko": "Supabase 라이브",
+            "zh": "Supabase 实时"
+          }
+        }
+      ],
+      "graphs": [],
+      "views": [
+        {
+          "id": "supabase",
+          "title": "Supabase",
+          "translations": {}
+        }
+      ],
+      "repo": "https://github.com/RutaTang/Clew-Plugin-Supabase",
+      "download": "https://github.com/RutaTang/Clew-Plugin-Supabase/releases/download/v0.1.0/supabase.wasm",
+      "sha256": "06815b9134e407a8dd2694d139f39d9db68ec86afff6befb0140c3ec2a934f94",
+      "size": 1356710
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Index
+
+# index.json, the one file Clew reads, made again from every entry after a merge
+# and kept on a branch of its own, `index`, so nothing but people writes to the
+# main branch.
+on:
+  push:
+    branches: [main, master]
+    paths: ["plugins/**", "scripts/**", ".github/workflows/index.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One at a time, each to its end: two would race to push the branch.
+concurrency:
+  group: index
+  cancel-in-progress: false
+
+jobs:
+  index:
+    name: Index
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # to push the branch `index`, in the last step alone
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Take the branch as it is
+        run: |
+          if [[ -n "$(git ls-remote --heads origin index)" ]]; then
+            git fetch --depth 1 origin index
+            git worktree add -B index "$RUNNER_TEMP/index" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/index"
+            git -C "$RUNNER_TEMP/index" switch --orphan index
+          fi
+      - run: >
+          python3 scripts/registry.py index
+          --plugins plugins
+          --previous "$RUNNER_TEMP/index/index.json"
+          --out "$RUNNER_TEMP/index/index.json"
+      - name: Push it if it changed
+        working-directory: ${{ runner.temp }}/index
+        run: |
+          git add index.json
+          if git diff --cached --quiet; then
+            echo "The index is as it was."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --quiet --message "Index of ${GITHUB_SHA::12}"
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" index
+        env:
+          GH_TOKEN: ${{ github.token }}

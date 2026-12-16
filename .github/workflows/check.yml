@@ -1,0 +1,51 @@
+name: Check
+
+# Every plugin a pull request adds or changes is downloaded, held against its
+# SHA-256, and its plugin.toml read from it. None of it is run.
+#
+# The checks are the registry's own (`base`), not the pull request's: what a
+# pull request brings is read as data. The token can only read.
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover --start-directory scripts
+
+  entries:
+    name: Entries
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # The pull request merged into the branch as it is now: its first parent
+      # is the registry without it.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: head
+          fetch-depth: 2
+          persist-credentials: false
+      - run: git -C head worktree add --detach ../base HEAD^1
+      - run: >
+          python3 base/scripts/registry.py check
+          --base base --head head
+          --author "$AUTHOR" --owner "$GITHUB_REPOSITORY_OWNER"
+          --summary "$GITHUB_STEP_SUMMARY"
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}

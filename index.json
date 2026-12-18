@@ -58,6 +58,56 @@
       "download": "https://github.com/RutaTang/Clew-Plugin-Supabase/releases/download/v0.1.0/supabase.wasm",
       "sha256": "06815b9134e407a8dd2694d139f39d9db68ec86afff6befb0140c3ec2a934f94",
       "size": 1356710
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "version": "0.1.0",
+      "description": "See what a Terraform project makes, what uses what, and what is open to anyone.",
+      "translations": {
+        "fr": {
+          "description": "Voir ce qu'un projet Terraform crée, ce qui utilise quoi, et ce qui est ouvert à tous."
+        },
+        "ja": {
+          "description": "Terraform プロジェクトが何を作るか、何が何を使うか、誰にでも開いているものは何かを確認できます。"
+        },
+        "ko": {
+          "description": "Terraform 프로젝트가 무엇을 만들고, 무엇이 무엇을 사용하며, 무엇이 누구에게나 열려 있는지 확인합니다."
+        },
+        "zh": {
+          "description": "查看 Terraform 项目创建了什么、它们之间谁用到谁，以及哪些对所有人开放。"
+        }
+      },
+      "permissions": [
+        "read"
+      ],
+      "connects": [],
+      "api": "0.4",
+      "commands": [
+        {
+          "id": "overview",
+          "title": "Terraform",
+          "translations": {}
+        }
+      ],
+      "graphs": [
+        {
+          "id": "resources",
+          "title": "Terraform",
+          "translations": {}
+        }
+      ],
+      "views": [
+        {
+          "id": "terraform",
+          "title": "Terraform",
+          "translations": {}
+        }
+      ],
+      "repo": "https://github.com/RutaTang/Clew-Plugin-Terraform",
+      "download": "https://github.com/RutaTang/Clew-Plugin-Terraform/releases/download/v0.1.0/terraform.wasm",
+      "sha256": "fca49b779cab9ee8c2988d4069c8bdc650f663b1067ffc996d96e18431661a31",
+      "size": 649188
     }
   ]
 }

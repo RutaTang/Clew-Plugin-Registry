@@ -1,0 +1,5 @@
+repo = "https://github.com/RutaTang/Clew-Plugin-Terraform"
+version = "0.1.0"
+download = "https://github.com/RutaTang/Clew-Plugin-Terraform/releases/download/v0.1.0/terraform.wasm"
+sha256 = "fca49b779cab9ee8c2988d4069c8bdc650f663b1067ffc996d96e18431661a31"
+maintainers = ["RutaTang"]

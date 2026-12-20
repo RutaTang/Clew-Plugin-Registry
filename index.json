@@ -108,6 +108,118 @@
       "download": "https://github.com/RutaTang/Clew-Plugin-Terraform/releases/download/v0.1.0/terraform.wasm",
       "sha256": "fca49b779cab9ee8c2988d4069c8bdc650f663b1067ffc996d96e18431661a31",
       "size": 649188
+    },
+    {
+      "id": "tushare",
+      "name": "Tushare",
+      "version": "0.1.0",
+      "description": "See China's stocks, funds, bonds and futures, and what each Tushare call in your code returns.",
+      "translations": {
+        "fr": {
+          "description": "Voir les actions, fonds, obligations et contrats à terme chinois, et ce que renvoie chaque appel à Tushare dans votre code."
+        },
+        "ja": {
+          "description": "中国の株式、ファンド、債券、先物と、コード内の各 Tushare 呼び出しが返すデータを確認できます。"
+        },
+        "ko": {
+          "description": "중국의 주식, 펀드, 채권, 선물과 코드의 각 Tushare 호출이 반환하는 데이터를 확인합니다."
+        },
+        "zh": {
+          "description": "查看中国的股票、基金、债券与期货，以及代码里每个 Tushare 调用返回了什么。"
+        }
+      },
+      "permissions": [
+        "read",
+        "network"
+      ],
+      "connects": [
+        "api.waditu.com"
+      ],
+      "api": "0.5",
+      "commands": [
+        {
+          "id": "market",
+          "title": "Market",
+          "translations": {
+            "zh": "市场"
+          }
+        },
+        {
+          "id": "boards",
+          "title": "Boards and Indexes",
+          "translations": {
+            "zh": "板块与指数"
+          }
+        },
+        {
+          "id": "funds",
+          "title": "Funds and ETFs",
+          "translations": {
+            "zh": "基金与 ETF"
+          }
+        },
+        {
+          "id": "bonds",
+          "title": "Bonds",
+          "translations": {
+            "zh": "债券"
+          }
+        },
+        {
+          "id": "futures",
+          "title": "Futures and Options",
+          "translations": {
+            "zh": "期货与期权"
+          }
+        },
+        {
+          "id": "abroad",
+          "title": "Hong Kong and US",
+          "translations": {
+            "zh": "港股与美股"
+          }
+        },
+        {
+          "id": "economy",
+          "title": "Economy",
+          "translations": {
+            "zh": "宏观经济"
+          }
+        },
+        {
+          "id": "calendar",
+          "title": "Calendar",
+          "translations": {
+            "zh": "日历"
+          }
+        },
+        {
+          "id": "news",
+          "title": "News",
+          "translations": {
+            "zh": "资讯"
+          }
+        },
+        {
+          "id": "data",
+          "title": "Data Preview",
+          "translations": {
+            "zh": "数据预览"
+          }
+        }
+      ],
+      "graphs": [],
+      "views": [
+        {
+          "id": "tushare",
+          "title": "Tushare",
+          "translations": {}
+        }
+      ],
+      "repo": "https://github.com/RutaTang/Clew-Plugin-Tushare",
+      "download": "https://github.com/RutaTang/Clew-Plugin-Tushare/releases/download/v0.1.0/tushare.wasm",
+      "sha256": "10233dc2edaef50a893e9d25b752a1a9ce3afe0eb9759b144be409d852304b11",
+      "size": 3610923
     }
   ]
 }

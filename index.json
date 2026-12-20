@@ -112,7 +112,7 @@
     {
       "id": "tushare",
       "name": "Tushare",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "See China's stocks, funds, bonds and futures, and what each Tushare call in your code returns.",
       "translations": {
         "fr": {
@@ -133,7 +133,7 @@
         "network"
       ],
       "connects": [
-        "api.waditu.com"
+        "api.tushare.pro"
       ],
       "api": "0.5",
       "commands": [
@@ -217,9 +217,9 @@
         }
       ],
       "repo": "https://github.com/RutaTang/Clew-Plugin-Tushare",
-      "download": "https://github.com/RutaTang/Clew-Plugin-Tushare/releases/download/v0.1.0/tushare.wasm",
-      "sha256": "10233dc2edaef50a893e9d25b752a1a9ce3afe0eb9759b144be409d852304b11",
-      "size": 3610923
+      "download": "https://github.com/RutaTang/Clew-Plugin-Tushare/releases/download/v0.1.1/tushare.wasm",
+      "sha256": "64f1520cb62db0e267690e2fc9265cb02f119afff078986bc47c27a8e712a905",
+      "size": 3610924
     }
   ]
 }

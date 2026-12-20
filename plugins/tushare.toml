@@ -1,0 +1,5 @@
+repo = "https://github.com/RutaTang/Clew-Plugin-Tushare"
+version = "0.1.0"
+download = "https://github.com/RutaTang/Clew-Plugin-Tushare/releases/download/v0.1.0/tushare.wasm"
+sha256 = "10233dc2edaef50a893e9d25b752a1a9ce3afe0eb9759b144be409d852304b11"
+maintainers = ["RutaTang"]
